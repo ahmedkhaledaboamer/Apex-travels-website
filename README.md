@@ -4,6 +4,7 @@
 |---|---|---|
 | `website/` | The public website (React + Vite, Arabic/English) | `cd website && npm install && npm run dev` → http://localhost:5173 |
 | `dashboard/` | Content dashboard (English, front-end only) | `cd dashboard && npm install && npm run dev` → http://localhost:5174 |
+| `erp/` | Back-office ERP: bookings, customers, leads, campaigns, trips, services, suppliers, accounts, reports (Arabic/English, front-end only). See `erp/README.md` | `cd erp && npm install && npm run dev` → http://localhost:5175 |
 
 ## What the dashboard manages
 
