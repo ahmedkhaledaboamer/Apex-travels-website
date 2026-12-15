@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Inter';
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fonts/inter-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+@font-face {
+  font-family: 'Cairo';
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fonts/cairo-arabic.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+:root {
+  --canvas: 246 245 251;
+  --surface: 255 255 255;
+  --muted: 241 239 248;
+  --line: 21 17 48;
+  --ink: 21 17 48;
+  --primary-dark: 91 31 196;
+  --primary-soft: 241 234 255;
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  color-scheme: light;
+}
+.dark {
+  --canvas: 12 10 28;
+  --surface: 22 19 44;
+  --muted: 33 29 62;
+  --line: 255 255 255;
+  --ink: 236 234 250;
+  --primary-dark: 186 156 255;
+  --primary-soft: 48 33 102;
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: rgb(var(--canvas));
+  color: rgb(var(--ink));
+  font-family: 'Inter', 'Cairo', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+[dir='rtl'] body, [dir='rtl'] { font-family: 'Cairo', 'Inter', system-ui, sans-serif; }
+
+.brand-sidebar {
+  background:
+    linear-gradient(180deg, rgba(164, 59, 245, 0.16) 0%, transparent 38%),
+    linear-gradient(0deg, rgba(45, 140, 255, 0.14) 0%, transparent 40%),
+    #140C3A;
+}
+.sidebar-scroll { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.18) transparent; }
+.thin-scroll { scrollbar-width: thin; scrollbar-color: rgb(var(--line) / 0.15) transparent; }
+.tabular { font-variant-numeric: tabular-nums; }
+
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+input[type='number'] { -moz-appearance: textfield; }
+
+::selection { background: rgb(123 47 242 / 0.25); }
+
+/* Printing: only the element marked .print-area is printed (invoices, receipts, manifests). */
+@media print {
+  body * { visibility: hidden !important; }
+  .print-area, .print-area * { visibility: visible !important; }
+  .print-area { position: absolute; inset: 0 0 auto 0; padding: 0 !important; box-shadow: none !important; background: #fff !important; color: #000 !important; }
+  .no-print { display: none !important; }
+  @page { margin: 14mm; }
+}
