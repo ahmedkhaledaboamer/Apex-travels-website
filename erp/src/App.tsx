@@ -41,7 +41,8 @@ import { TripDetail, Trips } from './pages/Trips';
 import { Visas } from './pages/Visas';
 
 type NavItem = { page: string; label: Key; icon: LucideIcon; badge?: number };
-type NavGroup = { key: string; label: Key; icon: LucideIcon; items: NavItem[] };
+/** `flat`: the items are shown as top-level links, without a group heading. */
+type NavGroup = { key: string; label: Key; icon: LucideIcon; items: NavItem[]; flat?: boolean };
 
 const OPEN_KEY = 'apex-erp:nav-open';
 
@@ -73,7 +74,7 @@ export function App() {
   );
 
   const allGroups: NavGroup[] = [
-    { key: 'main', label: 'nav_main', icon: LayoutDashboardIcon, items: [
+    { key: 'main', label: 'nav_main', icon: LayoutDashboardIcon, flat: true, items: [
       { page: 'overview', label: 'overview', icon: LayoutDashboardIcon },
       { page: 'calendar', label: 'calendar', icon: CalendarDaysIcon },
       { page: 'tasks', label: 'tasks', icon: CheckSquareIcon, badge: badges.tasks }
@@ -207,6 +208,33 @@ export function App() {
 
       <div className="sidebar-scroll relative flex-1 space-y-1 overflow-y-auto px-3 pb-4">
         {groups.map((g) => {
+          if (g.flat)
+            return (
+              <div key={g.key} className="mb-2 space-y-0.5 border-b border-white/10 pb-2">
+                {g.items.map((it) => {
+                  const active = it.page === current;
+                  return (
+                    <a
+                      key={it.page}
+                      href={`#/${it.page}`}
+                      aria-current={active ? 'page' : undefined}
+                      className={cx(
+                        'flex items-center gap-3 rounded-xl px-3 py-2 text-[13px] font-bold transition',
+                        active ? 'bg-brand text-white shadow-brand' : 'text-white/75 hover:bg-white/[0.06] hover:text-white'
+                      )}
+                    >
+                      <span className={cx('flex h-7 w-7 shrink-0 items-center justify-center rounded-lg', active ? 'bg-white/20' : 'bg-white/[0.06]')}>
+                        <it.icon className={cx('h-4 w-4', active ? 'text-white' : 'text-[#B9A4FF]')} />
+                      </span>
+                      <span className="flex-1 truncate">{t(it.label)}</span>
+                      {!!it.badge && (
+                        <span className={cx('rounded-full px-1.5 text-[10px] font-bold tabular', active ? 'bg-white text-primary' : 'bg-[#2D8CFF] text-white')}>{it.badge}</span>
+                      )}
+                    </a>
+                  );
+                })}
+              </div>
+            );
           const isOpen = open.has(g.key);
           const hasActive = g.key === activeGroup.key;
           const groupBadge = g.items.reduce((a, i) => a + (i.badge || 0), 0);
@@ -303,10 +331,10 @@ export function App() {
         <div className="sticky top-0 z-20 border-b border-line/[0.07] bg-canvas/85 backdrop-blur no-print max-lg:top-[52px]">
           <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-2.5 sm:px-6 lg:px-8">
             <nav aria-label="breadcrumb" className="hidden min-w-0 items-center gap-1.5 text-xs text-ink/50 md:flex">
-              <span className="truncate">{t(activeGroup.label)}</span>
+              {!activeGroup.flat && <span className="truncate">{t(activeGroup.label)}</span>}
               {activeItem && (
                 <>
-                  <span className="text-ink/25">/</span>
+                  {!activeGroup.flat && <span className="text-ink/25">/</span>}
                   <span className="truncate font-semibold text-ink">{t(activeItem.label)}</span>
                 </>
               )}
