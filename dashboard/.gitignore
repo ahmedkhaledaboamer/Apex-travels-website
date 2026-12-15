@@ -1,2 +1,6 @@
 node_modules
 dist
+
+# website fetched at build time (scripts/fetch-site.mjs)
+.site
+.site-repo

@@ -16,7 +16,7 @@
     "noFallthroughCasesInSwitch": true,
     "types": ["vite/client"],
     "baseUrl": ".",
-    "paths": { "@site/*": ["../website/src/*"] }
+    "paths": { "@site/*": ["../website/src/*", "./.site/src/*"] }
   },
   "include": ["src"]
 }
