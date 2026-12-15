@@ -193,6 +193,7 @@ const statusTones: Record<string, Record<string, Tone>> = {
   complaint_status: { open: 'red', in_progress: 'amber', resolved: 'green', closed: 'gray' },
   complaint_kind: { complaint: 'red', feedback: 'green', inquiry: 'blue' },
   leave_status: { pending: 'amber', approved: 'green', rejected: 'red' },
+  user_role: { admin: 'violet', staff: 'gray' },
   aging: { current: 'green', d30: 'amber', d60: 'amber', d90: 'red', d90p: 'red' },
   doc_status: { valid: 'green', expiring: 'amber', expired: 'red', missing: 'gray' }
 };

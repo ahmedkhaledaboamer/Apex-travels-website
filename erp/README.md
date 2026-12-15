@@ -10,6 +10,20 @@ npm run dev      # http://localhost:5175
 npm run build    # static files in dist/
 ```
 
+## Sign in
+
+The ERP opens on a login page. Demo accounts:
+
+| User | Password | Role |
+|---|---|---|
+| `admin` | `admin123` | Admin: everything |
+| `sara` | `sara123` | Staff: no expenses, treasury, reports, HR or settings |
+
+While `admin` still has the default password, the login page shows it as a hint. Change it from the account menu (top bar → Change password).
+Admins add users, set roles and reset passwords in **Settings → Users**. The activity log records who did each action.
+
+Language and light/dark mode are in the top bar (and on the login page).
+
 ## Modules
 
 The sidebar has nine groups, each with its own sections. **Ctrl K** (or `/`) searches customers, bookings, visas, tickets, leads, trips and suppliers. **Quick add** creates any record from anywhere.
@@ -45,12 +59,12 @@ That means:
 - Each browser has its own copy: employees do not share data.
 - Use **Settings → Download backup** regularly, and **Import backup** to move to another computer.
 - Clearing the browser's site data deletes it.
-- There is no login, so do not put it on a public URL with real customer data.
+- The login only protects the screen. Passwords are hashed, but the data itself sits unencrypted in the browser, and anyone with access to that browser can read it. Do not put it on a public URL with real customer data until it has a server with real accounts.
 
 The first time it opens, the ERP loads demo data. **Settings → Delete all data** starts clean (company settings are kept).
 
 To make it a multi-user system later, the store in `src/store.tsx` is the only place that reads and writes data:
-replace it with an API or a database (e.g. Supabase) and add a login. The rest of the app does not need to change.
+replace it with an API or a database (e.g. Supabase), and move sign-in (`src/lib/auth.tsx`) to the server. The rest of the app does not need to change.
 
 ## Code map
 

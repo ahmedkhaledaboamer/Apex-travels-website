@@ -1,4 +1,5 @@
 import { addDays, bookingTotals, nextNumber, promoDiscount, round2, today } from './lib/calc';
+import { defaultAdmin, hashPassword } from './lib/password';
 import type {
   Booking, BookingLine, BookingStatus, Campaign, Complaint, ComplaintStatus, Customer, Db, Employee, Expense, Lead, LeadStatus, Leave,
   Payment, PaymentMethod, Payroll, Promotion, Service, Source, Supplier, Task, Ticket, TicketStatus, Trip, Visa, VisaStatus
@@ -27,7 +28,7 @@ export const emptyDb = (): Db => ({
   version: 1,
   customers: [], leads: [], campaigns: [], suppliers: [], services: [], trips: [],
   bookings: [], payments: [], expenses: [], employees: [], tasks: [],
-  visas: [], tickets: [], complaints: [], promotions: [], leaves: [], payrolls: [],
+  visas: [], tickets: [], complaints: [], promotions: [], leaves: [], payrolls: [], users: [],
   settings: defaultSettings()
 });
 
@@ -421,6 +422,10 @@ export function seedDb(): Db {
     version: 1,
     customers, leads, campaigns, suppliers, services, trips, bookings, payments, expenses, employees, tasks,
     visas, tickets, complaints, promotions, leaves, payrolls,
+    users: [
+      { ...defaultAdmin(), name: 'أحمد خالد', employeeId: 'e1' },
+      { id: 'u2', name: 'سارة محمود', username: 'sara', passwordHash: hashPassword('sara', 'sara123'), role: 'staff', employeeId: 'e2', active: true }
+    ],
     settings
   };
 }

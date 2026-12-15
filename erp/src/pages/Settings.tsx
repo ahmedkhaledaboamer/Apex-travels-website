@@ -143,8 +143,8 @@ export function Backup() {
             <input ref={file} type="file" accept="application/json,.json" className="hidden" onChange={(e) => onImport(e.target.files?.[0])} />
           </div>
           <div className="mt-4 space-y-2 border-t border-line/[0.07] pt-4">
-            <Button size="sm" icon={RotateCcwIcon} className="w-full" onClick={() => replace(seedDb, t('reset_demo'))}>{t('reset_demo')}</Button>
-            <Button size="sm" variant="ghost" icon={Trash2Icon} className="w-full text-red-600" onClick={() => replace(() => ({ ...emptyDb(), settings: db.settings }), t('clear_all'))}>{t('clear_all')}</Button>
+            <Button size="sm" icon={RotateCcwIcon} className="w-full" onClick={() => replace(() => ({ ...seedDb(), users: db.users }), t('reset_demo'))}>{t('reset_demo')}</Button>
+            <Button size="sm" variant="ghost" icon={Trash2Icon} className="w-full text-red-600" onClick={() => replace(() => ({ ...emptyDb(), settings: db.settings, users: db.users }), t('clear_all'))}>{t('clear_all')}</Button>
           </div>
         </Card>
       </div>
@@ -158,7 +158,7 @@ export function ActivityLog() {
   const { t, date } = useI18n();
   const { log } = useStore();
   const [q, setQ] = useState('');
-  const rows = log.filter((l) => !q || l.text.toLowerCase().includes(q.toLowerCase()));
+  const rows = log.filter((l) => !q || `${l.text} ${l.by || ''}`.toLowerCase().includes(q.toLowerCase()));
   return (
     <>
       <PageHeader title={t('activity_log')} />
@@ -170,7 +170,7 @@ export function ActivityLog() {
           <ul className="divide-y divide-line/[0.05] text-sm">
             {rows.map((l, i) => (
               <li key={i} className="flex justify-between gap-3 px-5 py-2.5">
-                <span className="min-w-0 truncate">{l.text}</span>
+                <span className="min-w-0 truncate">{l.text}{l.by && <span className="text-ink/45"> · {l.by}</span>}</span>
                 <span className="shrink-0 text-xs text-ink/40" dir="ltr">{date(l.at)} {l.at.slice(11, 16)}</span>
               </li>
             ))}

@@ -9,7 +9,7 @@ import { Button, Checkbox, Field, Input, Modal, Select, Textarea, cx, useDialogs
 export type FieldDef<T> = {
   key: keyof T & string;
   label: string;
-  type?: 'text' | 'number' | 'date' | 'email' | 'tel' | 'select' | 'textarea' | 'checkbox';
+  type?: 'text' | 'number' | 'date' | 'email' | 'tel' | 'password' | 'select' | 'textarea' | 'checkbox';
   options?: Option[];
   /** Adds an empty first option to a select. */
   placeholder?: string;
@@ -124,7 +124,8 @@ export function EntityForm<T extends { id?: string }>({
                   onChange={onText}
                   min={f.min}
                   step={f.step ?? (f.type === 'number' ? 'any' : undefined)}
-                  dir={f.dir || (f.type === 'email' || f.type === 'tel' || f.type === 'number' ? 'ltr' : undefined)}
+                  dir={f.dir || (f.type === 'email' || f.type === 'tel' || f.type === 'number' || f.type === 'password' ? 'ltr' : undefined)}
+                  autoComplete={f.type === 'password' ? 'new-password' : undefined}
                   onFocus={f.type === 'number' ? (e) => e.target.select() : undefined}
                 />
               );

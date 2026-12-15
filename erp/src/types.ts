@@ -24,6 +24,7 @@ export const COMPLAINT_KINDS = ['complaint', 'feedback', 'inquiry'] as const;
 export const PROMO_TYPES = ['percent', 'fixed'] as const;
 export const LEAVE_TYPES = ['annual', 'sick', 'unpaid', 'emergency', 'other'] as const;
 export const LEAVE_STATUSES = ['pending', 'approved', 'rejected'] as const;
+export const USER_ROLES = ['admin', 'staff'] as const;
 
 export type CustomerType = (typeof CUSTOMER_TYPES)[number];
 export type Source = (typeof SOURCES)[number];
@@ -47,6 +48,7 @@ export type ComplaintKind = (typeof COMPLAINT_KINDS)[number];
 export type PromoType = (typeof PROMO_TYPES)[number];
 export type LeaveType = (typeof LEAVE_TYPES)[number];
 export type LeaveStatus = (typeof LEAVE_STATUSES)[number];
+export type UserRole = (typeof USER_ROLES)[number];
 
 export type Customer = {
   id: ID;
@@ -312,6 +314,18 @@ export type Payroll = {
   postedOn: string;
 };
 
+/** A login. Admins see everything; staff do not see costs, finance, HR, reports or settings. */
+export type User = {
+  id: ID;
+  name: string;
+  username: string;
+  passwordHash: string;
+  role: UserRole;
+  /** Optional link to the employee record. */
+  employeeId: ID;
+  active: boolean;
+};
+
 export type Settings = {
   companyName: string;
   companyNameAr: string;
@@ -351,6 +365,7 @@ export type Db = {
   complaints: Complaint[];
   promotions: Promotion[];
   leaves: Leave[];
+  users: User[];
   payrolls: Payroll[];
   settings: Settings;
 };

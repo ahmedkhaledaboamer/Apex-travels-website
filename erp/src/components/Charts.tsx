@@ -37,7 +37,7 @@ export function GroupedBars({ labels, series, height = 220, format }: { labels: 
         {/* Y axis */}
         <div className="relative w-12 shrink-0 text-[10px] text-ink/40 tabular" style={{ height }}>
           {ticks.map((v) => (
-            <span key={v} className="absolute end-0" style={{ bottom: `${(v / max) * 100}%`, transform: 'translateY(50%)' }} dir="ltr">
+            <span key={v} className="absolute end-0" style={{ bottom: `${(v / max) * 100}%`, transform: 'translateY(50%)' }}>
               {format(v)}
             </span>
           ))}

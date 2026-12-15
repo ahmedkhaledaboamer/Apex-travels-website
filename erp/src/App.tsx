@@ -2,16 +2,18 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   ArchiveIcon, BadgePercentIcon, BarChart3Icon, BookUserIcon, BriefcaseBusinessIcon, Building2Icon, BusIcon, CalendarDaysIcon,
   CalendarOffIcon, CheckSquareIcon, ChevronDownIcon, ClockIcon, ContactIcon, FileCheck2Icon, FileTextIcon, HistoryIcon,
-  LandmarkIcon, LanguagesIcon, LayoutDashboardIcon, MegaphoneIcon, MenuIcon, MessageSquareWarningIcon, MoonIcon, PackageIcon,
-  PieChartIcon, PlaneIcon, PlusIcon, ReceiptIcon, ReceiptTextIcon, ScaleIcon, SettingsIcon, StampIcon, SunIcon, TargetIcon,
-  TicketIcon, TruckIcon, UsersIcon, WalletIcon, XIcon, type LucideIcon
+  LandmarkIcon, LayoutDashboardIcon, LockIcon, MegaphoneIcon, MenuIcon, MessageSquareWarningIcon, PackageIcon,
+  PieChartIcon, PlaneIcon, PlusIcon, ReceiptIcon, ReceiptTextIcon, ScaleIcon, SettingsIcon, StampIcon, TargetIcon,
+  TicketIcon, TruckIcon, UserCogIcon, UsersIcon, WalletIcon, XIcon, type LucideIcon
 } from 'lucide-react';
 import { GlobalSearch } from './components/GlobalSearch';
-import { cx } from './components/ui';
+import { PrefsButtons, UserMenu } from './components/TopBar';
+import { canOpen, useAuth } from './lib/auth';
+import { Users } from './pages/Users';
+import { Empty, cx } from './components/ui';
 import { useI18n, type Key } from './i18n';
 import { daysBetween, openInvoices, today } from './lib/calc';
 import { navigate, useRoute } from './lib/router';
-import { useTheme } from './lib/theme';
 import { useStore } from './store';
 import { BookingEditor, Bookings } from './pages/Bookings';
 import { Calendar } from './pages/Calendar';
@@ -44,10 +46,10 @@ type NavGroup = { key: string; label: Key; icon: LucideIcon; items: NavItem[] };
 const OPEN_KEY = 'apex-erp:nav-open';
 
 export function App() {
-  const { t, lang, setLang } = useI18n();
+  const { t, lang } = useI18n();
   const { db } = useStore();
+  const { user } = useAuth();
   const route = useRoute();
-  const { dark, toggle } = useTheme();
   const [menu, setMenu] = useState(false);
   const now = today();
 
@@ -70,7 +72,7 @@ export function App() {
     [db, now]
   );
 
-  const groups: NavGroup[] = [
+  const allGroups: NavGroup[] = [
     { key: 'main', label: 'nav_main', icon: LayoutDashboardIcon, items: [
       { page: 'overview', label: 'overview', icon: LayoutDashboardIcon },
       { page: 'calendar', label: 'calendar', icon: CalendarDaysIcon },
@@ -117,10 +119,15 @@ export function App() {
     ] },
     { key: 'settings', label: 'nav_settings', icon: SettingsIcon, items: [
       { page: 'settings', label: 'company_settings', icon: SettingsIcon },
+      { page: 'users', label: 'users', icon: UserCogIcon },
       { page: 'backup', label: 'backup', icon: ArchiveIcon },
       { page: 'activity', label: 'activity_log', icon: HistoryIcon }
     ] }
   ];
+  // Staff only see the pages their role allows.
+  const groups = allGroups
+    .map((g) => ({ ...g, items: g.items.filter((i) => canOpen(user, i.page)) }))
+    .filter((g) => g.items.length);
 
   const current = route.page || 'overview';
   const activeGroup = groups.find((g) => g.items.some((i) => i.page === current)) || groups[0];
@@ -147,6 +154,7 @@ export function App() {
 
   const page = (() => {
     const id = route.id;
+    if (!canOpen(user, current)) return <Empty icon={LockIcon} text={t('no_access')} />;
     switch (current) {
       case 'calendar': return <Calendar />;
       case 'tasks': return <Tasks openId={id} />;
@@ -176,6 +184,7 @@ export function App() {
       case 'payroll': return <Payroll />;
       case 'leaves': return <Leaves openId={id} />;
       case 'settings': return <CompanySettings />;
+      case 'users': return <Users />;
       case 'backup': return <Backup />;
       case 'activity': return <ActivityLog />;
       default: return <Overview />;
@@ -247,15 +256,6 @@ export function App() {
           );
         })}
       </div>
-      <div className="relative flex items-center gap-1 border-t border-white/10 p-3">
-        <button type="button" onClick={() => setLang(lang === 'ar' ? 'en' : 'ar')} className="flex flex-1 items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-white/75 hover:bg-white/[0.08] hover:text-white">
-          <LanguagesIcon className="h-4 w-4" />
-          {t('language')}
-        </button>
-        <button type="button" onClick={toggle} title={dark ? t('theme_light') : t('theme_dark')} aria-label={dark ? t('theme_light') : t('theme_dark')} className="rounded-xl p-2 text-white/75 hover:bg-white/[0.08] hover:text-white">
-          {dark ? <SunIcon className="h-4 w-4" /> : <MoonIcon className="h-4 w-4" />}
-        </button>
-      </div>
     </nav>
   );
 
@@ -284,6 +284,7 @@ export function App() {
         <button type="button" onClick={() => navigate('overview')} className="flex items-center" aria-label={companyName}>
           <img src="/logo.png" alt={companyName} className="h-9 w-auto" />
         </button>
+        <PrefsButtons onDark className="ms-auto sm:hidden" />
       </header>
       {menu && (
         <div className="fixed inset-0 z-40 lg:hidden no-print" onClick={() => setMenu(false)}>
@@ -311,7 +312,9 @@ export function App() {
               )}
             </nav>
             <GlobalSearch className="ms-auto w-full max-w-md" />
-            <QuickAdd items={quickAdd} />
+            <QuickAdd items={quickAdd.filter((q) => canOpen(user, q.to.split('/')[0]))} />
+            <PrefsButtons className="hidden sm:flex" />
+            <UserMenu />
           </div>
         </div>
         <main className="px-4 py-6 sm:px-6 lg:px-8 lg:py-7">

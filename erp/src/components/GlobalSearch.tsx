@@ -82,10 +82,10 @@ export function GlobalSearch({ className }: { className?: string }) {
           if (e.key === 'Escape') { setOpen(false); input.current?.blur(); }
         }}
         placeholder={t('global_search')}
-        className="h-10 w-full rounded-xl border border-line/10 bg-surface pe-14 ps-9 text-sm placeholder:text-ink/35 focus:border-primary/60 focus:outline-none focus:ring-2 focus:ring-primary/20"
+        className="h-10 w-full rounded-xl border border-line/10 bg-surface pe-16 ps-9 text-sm placeholder:text-ink/35 focus:border-primary/60 focus:outline-none focus:ring-2 focus:ring-primary/20"
         aria-label={t('global_search')}
       />
-      <kbd className="pointer-events-none absolute end-2.5 top-1/2 hidden -translate-y-1/2 rounded-md border border-line/10 bg-muted px-1.5 py-0.5 text-[10px] font-semibold text-ink/45 sm:block" dir="ltr">Ctrl K</kbd>
+      <kbd className="pointer-events-none absolute end-2.5 top-1/2 hidden -translate-y-1/2 rounded-md border border-line/10 bg-muted px-1.5 py-0.5 text-[10px] font-semibold text-ink/45 sm:block">Ctrl K</kbd>
       {open && q.trim() && (
         <div role="listbox" className="absolute inset-x-0 top-full z-40 mt-2 max-h-[70vh] overflow-y-auto rounded-2xl border border-line/10 bg-surface p-1.5 shadow-pop thin-scroll animate-pop-in">
           {hits.length ? (

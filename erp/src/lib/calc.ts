@@ -185,7 +185,7 @@ export function usage(db: Db, col: CollectionName, id: ID): number {
     case 'promotions':
       return db.bookings.filter((b) => b.promoId === id).length;
     case 'employees':
-      return db.leaves.filter((l) => l.employeeId === id).length + db.payrolls.filter((p) => p.lines.some((l) => l.employeeId === id)).length;
+      return db.leaves.filter((l) => l.employeeId === id).length + db.payrolls.filter((p) => p.lines.some((l) => l.employeeId === id)).length + db.users.filter((u) => u.employeeId === id).length;
     case 'expenses':
       return db.payrolls.filter((p) => p.expenseId === id).length;
     default:

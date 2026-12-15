@@ -1,5 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { uid } from './lib/calc';
+import { defaultAdmin } from './lib/password';
 import { emptyDb, seedDb } from './seed';
 import type { CollectionName, Db, EntityOf, ID, Settings } from './types';
 
@@ -11,7 +12,13 @@ const KEY = 'apex-erp:db';
 const LOG_KEY = 'apex-erp:log';
 export const DB_VERSION = 1;
 
-export type LogEntry = { at: string; text: string };
+export type LogEntry = { at: string; text: string; by?: string };
+
+/** Name of the signed-in user, written into each log entry (set by the AuthProvider). */
+let actor = '';
+export const setLogActor = (name: string) => {
+  actor = name;
+};
 
 type StoreValue = {
   db: Db;
@@ -37,6 +44,8 @@ export function normalizeDb(raw: Partial<Db> | null | undefined): Db {
     if (k === 'settings') out.settings = { ...base.settings, ...(raw.settings || {}) };
     else if (Array.isArray(raw[k])) (out as Record<string, unknown>)[k] = raw[k];
   }
+  // Never leave the system without a way to sign in.
+  if (!out.users.some((u) => u.active && u.role === 'admin')) out.users = [...out.users, { ...defaultAdmin(), id: uid() }];
   out.version = DB_VERSION;
   return out;
 }
@@ -95,7 +104,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   const addLog = useCallback((text?: string) => {
     if (!text) return;
-    setLog((l) => [{ at: new Date().toISOString(), text }, ...l].slice(0, 200));
+    setLog((l) => [{ at: new Date().toISOString(), text, by: actor || undefined }, ...l].slice(0, 200));
   }, []);
 
   const save = useCallback<StoreValue['save']>(
