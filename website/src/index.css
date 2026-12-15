@@ -1,0 +1,157 @@
+/* @import url() FONT IMPORTS MUST ALWAYS BE AT THE VERY TOP OF THIS FILE, ABOVE THE TAILWIND IMPORTS — DO NOT DELETE THIS COMMENT */
+
+/* CRITICAL: THE FOLLOWING TAILWIND IMPORTS MUST NEVER BE DELETED OR REORDERED — DO NOT DELETE THIS COMMENT */
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+/* END TAILWIND IMPORTS — ALL OTHER CSS MUST GO BELOW THIS LINE */
+
+:root {
+  --font-body: 'Cairo', system-ui, sans-serif;
+  --ease-brand: cubic-bezier(0.23, 1, 0.32, 1);
+}
+html[lang='en'] {
+  --font-body: 'Inter', system-ui, sans-serif;
+}
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: #f7f6fc;
+  color: #151130;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+html[lang='ar'] body { line-height: 1.8; }
+html[lang='en'] body { line-height: 1.6; }
+/* Arabic script must never be letter-spaced */
+html[lang='ar'] * { letter-spacing: 0 !important; }
+section[id] { scroll-margin-top: 84px; }
+/* Subtle Islamic 8-point star pattern */
+.bg-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%237B2FF2' stroke-opacity='0.09' stroke-width='1'%3E%3Crect x='18' y='18' width='36' height='36'/%3E%3Crect x='18' y='18' width='36' height='36' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='7'/%3E%3Cpath d='M0 0L18 18M72 0L54 18M0 72L18 54M72 72L54 54'/%3E%3C/g%3E%3C/svg%3E");
+}
+.bg-pattern-dark {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%238CC8FF' stroke-opacity='0.08' stroke-width='1'%3E%3Crect x='18' y='18' width='36' height='36'/%3E%3Crect x='18' y='18' width='36' height='36' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='7'/%3E%3Cpath d='M0 0L18 18M72 0L54 18M0 72L18 54M72 72L54 54'/%3E%3C/g%3E%3C/svg%3E");
+}
+/* Editable placeholder marker for [bracketed] content */
+.ph {
+  display: inline;
+  color: inherit;
+  background: rgba(242, 213, 126, 0.32);
+  border: 1px dashed #d9a62e;
+  border-radius: 6px;
+  padding: 0 0.35em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+/* Brand shimmer sweep on CTAs — one pass on hover/focus (an infinite loop on every accent button cost a compositor update each frame). */
+.btn-shimmer { overflow: hidden; isolation: isolate; }
+.btn-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%);
+  transform: translateX(-130%);
+  pointer-events: none;
+}
+.btn-shimmer:hover::after,
+.btn-shimmer:focus-visible::after { animation: shimmer 0.9s linear 1; }
+[dir='rtl'] .btn-shimmer::after { transform: translateX(130%); }
+[dir='rtl'] .btn-shimmer:hover::after,
+[dir='rtl'] .btn-shimmer:focus-visible::after { animation-name: shimmer-rtl; }
+@keyframes shimmer { from { transform: translateX(-130%); } to { transform: translateX(130%); } }
+@keyframes shimmer-rtl { from { transform: translateX(130%); } to { transform: translateX(-130%); } }
+
+/* Infinite animations inside [data-offscreen] stop while scrolled out of view (see usePauseOffscreen). */
+[data-offscreen] *,
+[data-offscreen] *::before,
+[data-offscreen] *::after { animation-play-state: paused !important; }
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(1.75); opacity: 0; }
+}
+.pulse-ring { animation: pulse-ring 2.2s cubic-bezier(0.23, 1, 0.32, 1) infinite; }
+/* Hero ambient decor — transform-only keyframes so the compositor runs them. --sign flips x for RTL. */
+:root { --sign: 1; }
+[dir='rtl'] { --sign: -1; }
+@keyframes hero-plane { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(calc(40px * var(--sign)), -18px, 0); } }
+@keyframes hero-cloud-a { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(calc(-30px * var(--sign)), 0, 0); } }
+@keyframes hero-cloud-b { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(calc(24px * var(--sign)), 0, 0); } }
+@keyframes hero-moon { 0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); } 50% { transform: translate3d(0, 8px, 0) rotate(8deg); } }
+.hero-float-plane { animation: hero-plane 14s ease-in-out infinite; will-change: transform; }
+.hero-float-cloud-a { animation: hero-cloud-a 18s ease-in-out infinite; will-change: transform; }
+.hero-float-cloud-b { animation: hero-cloud-b 22s ease-in-out infinite; will-change: transform; }
+.hero-float-moon { animation: hero-moon 10s ease-in-out infinite; will-change: transform; }
+/* Lenis smooth scrolling */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: clip; }
+
+/* Custom cursor (desktop mouse only; see CustomCursor.tsx) */
+html.has-custom-cursor, html.has-custom-cursor * { cursor: none !important; }
+html.has-custom-cursor :is(input, textarea, [contenteditable='true']) { cursor: text !important; }
+.cursor-dot, .cursor-ring {
+  position: fixed; top: 0; left: 0; z-index: 9999; pointer-events: none; opacity: 0;
+  border-radius: 999px; will-change: transform;
+}
+.cursor-dot {
+  width: 8px; height: 8px; background: #6A4BFF;
+  transition: opacity .2s, width .2s, height .2s, background-color .2s;
+}
+.cursor-ring {
+  width: 36px; height: 36px; border: 1.5px solid rgba(106,75,255,.7);
+  transition: opacity .25s, width .3s var(--ease-brand), height .3s var(--ease-brand), background-color .3s, border-color .3s;
+}
+.cursor-ring[data-state='link'] { width: 56px; height: 56px; background: rgba(106,75,255,.14); border-color: rgba(106,75,255,.9); }
+.cursor-dot[data-state='link'] { width: 6px; height: 6px; }
+.cursor-ring[data-state='text'], .cursor-dot[data-state='text'] { opacity: 0 !important; }
+.cursor-ring.is-pressed { width: 28px; height: 28px; background: rgba(106,75,255,.25); }
+
+/* Branded page scrollbar */
+html { scrollbar-width: thin; scrollbar-color: #7B2FF2 #eeedf6; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #eeedf6; }
+::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #A43BF5, #2D8CFF); border-radius: 999px; border: 2px solid #eeedf6; }
+::-webkit-scrollbar-thumb:hover { background: #5B1FC4; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Testimonials marquee: the track holds the list twice, so shifting by half loops seamlessly. */
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes marquee-rtl { from { transform: translateX(0); } to { transform: translateX(50%); } }
+.marquee-track { animation: marquee var(--marquee-duration, 60s) linear infinite; }
+[dir='rtl'] .marquee-track { animation-name: marquee-rtl; }
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track { animation-play-state: paused; }
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}
+
+/* Hero slide zoom + slide-timer bar: CSS transform animations (compositor-only). */
+@keyframes hero-kenburns { from { transform: scale(1); } to { transform: scale(1.12); } }
+@keyframes hero-dot { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.hero-kenburns { animation: hero-kenburns 8s linear forwards; }
+.hero-dot-progress { animation: hero-dot 7s linear forwards; }
+
+/* Skip layout/paint (incl. Arabic text shaping) for sections that are off screen; the size is remembered once rendered. */
+#main > section:not(#home) { content-visibility: auto; contain-intrinsic-size: auto 900px; }
